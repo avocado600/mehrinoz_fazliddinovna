@@ -306,3 +306,54 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 
+// Функция открытия модалки для кнопок
+function openModal() {
+    const modal = document.getElementById('modalOverlay');
+    if (!modal) return;
+    
+    // Создаем частицы для модалки
+    const particlesContainer = document.getElementById('modalParticles');
+    if (particlesContainer) {
+        particlesContainer.innerHTML = '';
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'modal-particle';
+            particle.style.cssText = `
+                left: ${Math.random() * 100}%;
+                animation-delay: ${Math.random() * 6}s;
+                background: ${Math.random() > 0.7 ? '#FFD166' : '#FF6B35'};
+                width: ${Math.random() * 3 + 1}px;
+                height: ${Math.random() * 3 + 1}px;
+                opacity: ${Math.random() * 0.3 + 0.1};
+            `;
+            particlesContainer.appendChild(particle);
+        }
+    }
+    
+    // Открываем модалку
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Фокусируем на первое поле
+    setTimeout(() => {
+        const firstInput = modal.querySelector('.form-input');
+        if (firstInput) firstInput.focus();
+    }, 300);
+}
+
+// Убедитесь что обработчик для warning-button использует эту же функцию
+document.addEventListener('DOMContentLoaded', function() {
+    // ... существующий код ...
+    
+    // Для warning-button в warning-box
+    const warningButton = document.querySelector('.warning-button');
+    if (warningButton) {
+        warningButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            openModal();
+        });
+    }
+    
+    // ... остальной существующий код ...
+});
