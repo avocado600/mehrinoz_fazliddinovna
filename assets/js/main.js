@@ -343,7 +343,7 @@ function openModal() {
 
 // Убедитесь что обработчик для warning-button использует эту же функцию
 document.addEventListener('DOMContentLoaded', function() {
-    // ... существующий код ...
+    
     
     // Для warning-button в warning-box
     const warningButton = document.querySelector('.warning-button');
@@ -355,5 +355,4 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // ... остальной существующий код ...
 });

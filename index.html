@@ -138,14 +138,24 @@
             
           <!-- Warning Box -->
 <div class="warning-box">
-    <!-- Частицы -->
     <div class="particles-container" id="particles"></div>
-    
     <h3>BU MUHIM!</h3>
     <p>Aslo pastdagi tugmani bosmang, Apreldagi imtihonda Milliy sertifikatda B, B+ va A olish ehtimolingiz juda katta</p>
-    <button class="warning-button">
-        <span>Ro'yxatdan o'tish</span>
-    </button>
+    
+    <!-- Оберни кнопку в этот контейнер -->
+    <div class="warning-button-container" style="display: flex; justify-content: center; align-items: center; padding: 10px 0;">
+        <button class="warning-button warning-button-fixed" onclick="openModal()" style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 280px;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+        ">
+            <span>Ro'yxatdan o'tish</span>
+        </button>
+    </div>
 </div>
     </section>
 
